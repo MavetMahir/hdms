@@ -1,0 +1,15 @@
+[package]
+name    = "hdms-orchestrator"
+version.workspace = true
+edition = "2021"
+
+[dependencies]
+hdms-core = { path = "../hdms-core" }
+hdms-db   = { path = "../hdms-db" }
+serde     = { workspace = true }
+uuid      = { workspace = true }
+chrono    = { workspace = true }
+thiserror = { workspace = true }
+tracing   = { workspace = true }
+tokio     = { workspace = true }
+anyhow    = { workspace = true }

@@ -1,0 +1,19 @@
+[package]
+name    = "hdms-db"
+version.workspace = true
+edition = "2021"
+
+[dependencies]
+hdms-core     = { path = "../hdms-core" }
+hdms-security = { path = "../hdms-security" }
+serde         = { workspace = true }
+uuid          = { workspace = true }
+chrono        = { workspace = true }
+thiserror     = { workspace = true }
+tracing       = { workspace = true }
+anyhow        = { workspace = true }
+tokio         = { workspace = true }
+tokio-util    = { version = "0.7", features = ["rt"] }
+
+[dev-dependencies]
+tokio = { workspace = true }

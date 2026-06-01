@@ -1,0 +1,11 @@
+[package]
+name    = "hdms-core"
+version.workspace = true
+edition = "2021"
+
+[dependencies]
+serde     = { workspace = true }
+uuid      = { workspace = true }
+chrono    = { workspace = true }
+thiserror = { workspace = true }
+zeroize   = { workspace = true }

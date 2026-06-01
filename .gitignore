@@ -1,0 +1,39 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Cargo lock — kept for workspace reproducibility
+# Cargo.lock
+
+# Editor artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build artifacts
+*.pdb
+*.ilk
+
+# HDMS local data (never commit user memory stores)
+*.lance
+*.arrow
+*.safetensors
+hdms_data/
+memory_store/
+lancedb_data/
+
+# Logs
+*.log
+hdms_logs/
+
+# Secrets / keys
+*.key
+*.pem
+*.p12
+.env

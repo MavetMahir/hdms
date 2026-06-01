@@ -1,0 +1,15 @@
+[package]
+name    = "hdms-scheduler"
+version.workspace = true
+edition = "2021"
+
+[dependencies]
+hdms-core  = { path = "../hdms-core" }
+uuid       = { workspace = true }
+serde     = { workspace = true }
+chrono    = { workspace = true }
+thiserror = { workspace = true }
+tracing   = { workspace = true }
+tokio      = { workspace = true }
+tokio-util = { version = "0.7", features = ["rt"] }
+anyhow     = { workspace = true }
