@@ -6,6 +6,8 @@ members = [
     "hdms-orchestrator",
     "hdms-security",
     "hdms-scheduler",
+    "hdms-cli",
+    "hdms-llm",
 ]
 
 [workspace.package]
@@ -38,3 +40,6 @@ anyhow      = "1"
 
 # Time
 chrono      = { version = "0.4", features = ["serde"] }
+
+# HTTP client
+reqwest     = { version = "0.12", features = ["json"] }

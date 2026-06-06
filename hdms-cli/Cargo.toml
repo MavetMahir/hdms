@@ -1,0 +1,21 @@
+[package]
+name = "hdms-cli"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+hdms-core = { path = "../hdms-core" }
+hdms-db = { path = "../hdms-db" }
+hdms-orchestrator = { path = "../hdms-orchestrator" }
+hdms-security = { path = "../hdms-security" }
+hdms-scheduler = { path = "../hdms-scheduler" }
+hdms-llm = { path = "../hdms-llm" }
+
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+clap = { version = "4", features = ["derive"] }
+axum = "0.7"
+tower-http = { version = "0.5", features = ["cors"] }
+serde = { workspace = true, features = ["derive"] }

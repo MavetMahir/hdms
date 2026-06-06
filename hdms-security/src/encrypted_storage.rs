@@ -225,6 +225,49 @@ impl EncryptedStorageBackend for KeychainBackend {
 }
 
 // ---------------------------------------------------------------------------
+// Linux Dev backend (Mock — for Docker/Development)
+// ---------------------------------------------------------------------------
+
+#[cfg(target_os = "linux")]
+pub struct LinuxDevBackend;
+
+#[cfg(target_os = "linux")]
+impl LinuxDevBackend {
+    pub fn new() -> Self {
+        LinuxDevBackend
+    }
+
+    /// Mock XOR "encryption" for development.
+    /// WARNING: This is NOT SECURE and is only for enabling Docker/Linux development.
+    fn mock_xor(&self, data: &[u8]) -> Vec<u8> {
+        data.iter().map(|b| b ^ 0xFF).collect()
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl EncryptedStorageBackend for LinuxDevBackend {
+    #[instrument(skip(self, plaintext), fields(path = %path.display()))]
+    fn write_encrypted(&self, path: &std::path::Path, plaintext: &[u8]) -> Result<(), StorageError> {
+        debug!("(MOCK) encrypting {} bytes to {:?}", plaintext.len(), path);
+        let encrypted = self.mock_xor(plaintext);
+        std::fs::write(path, &encrypted)?;
+        Ok(())
+    }
+
+    #[instrument(skip(self), fields(path = %path.display()))]
+    fn read_decrypted(&self, path: &std::path::Path) -> Result<Zeroizing<Vec<u8>>, StorageError> {
+        debug!("(MOCK) reading encrypted file {:?}", path);
+        let ciphertext = std::fs::read(path)?;
+        let plaintext = Zeroizing::new(self.mock_xor(&ciphertext));
+        Ok(plaintext)
+    }
+
+    fn backend_name(&self) -> &'static str {
+        "linux-mock-dev"
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Platform factory
 // ---------------------------------------------------------------------------
 
@@ -240,7 +283,12 @@ pub fn platform_backend() -> Box<dyn EncryptedStorageBackend> {
     {
         Box::new(KeychainBackend)
     }
-    #[cfg(not(any(target_os = "windows", target_os = "macos")))]
+    #[cfg(target_os = "linux")]
+    {
+        tracing::warn!("HDMS: Using insecure LinuxDevBackend (Mock XOR). DO NOT USE IN PRODUCTION.");
+        Box::new(LinuxDevBackend::new())
+    }
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
     {
         panic!(
             "HDMS: no EncryptedStorageBackend implemented for this platform. \

@@ -11,6 +11,9 @@ tracing   = { workspace = true }
 zeroize   = { workspace = true }
 anyhow    = { workspace = true }
 
+[dev-dependencies]
+tempfile  = "3"
+
 # Windows DPAPI
 [target.'cfg(target_os = "windows")'.dependencies]
 windows = { version = "0.58", features = [
